@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StockPulse — Market Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">▲</span>
+      <span class="logo-text">StockPulse</span>
+    </div>
+    <div class="market-ticker" id="market-ticker">
+      <div class="ticker-inner" id="ticker-inner">Loading market data...</div>
+    </div>
+    <div class="header-right">
+      <div class="live-dot"></div>
+      <span class="live-label">LIVE</span>
+      <span class="clock" id="clock"></span>
+    </div>
+  </header>
+
+  <!-- MARKET INDICES BAR -->
+  <div class="indices-bar" id="indices-bar">
+    <div class="index-item skeleton" id="idx-sp500">
+      <span class="idx-name">S&P 500</span>
+      <span class="idx-price">—</span>
+      <span class="idx-change">—</span>
+    </div>
+    <div class="index-item skeleton" id="idx-dji">
+      <span class="idx-name">Dow Jones</span>
+      <span class="idx-price">—</span>
+      <span class="idx-change">—</span>
+    </div>
+    <div class="index-item skeleton" id="idx-ixic">
+      <span class="idx-name">NASDAQ</span>
+      <span class="idx-price">—</span>
+      <span class="idx-change">—</span>
+    </div>
+    <div class="index-item skeleton" id="idx-rut">
+      <span class="idx-name">Russell 2K</span>
+      <span class="idx-price">—</span>
+      <span class="idx-change">—</span>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <main>
+    <!-- LEFT PANEL: WATCHLIST -->
+    <aside class="watchlist-panel">
+      <div class="panel-header">
+        <h2>Watchlist</h2>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search ticker..." autocomplete="off"/>
+          <div class="search-results" id="search-results"></div>
+        </div>
+      </div>
+      <div class="watchlist" id="watchlist"></div>
+    </aside>
+
+    <!-- CENTER: CHART + DETAILS -->
+    <section class="chart-section">
+      <div class="chart-header" id="chart-header">
+        <div class="chart-stock-info">
+          <h1 id="chart-symbol">—</h1>
+          <span id="chart-name">Select a stock</span>
+        </div>
+        <div class="chart-price-block">
+          <div class="chart-price" id="chart-price">—</div>
+          <div class="chart-change" id="chart-change">—</div>
+        </div>
+        <div class="period-selector">
+          <button class="period-btn" data-period="1d">1D</button>
+          <button class="period-btn active" data-period="1mo">1M</button>
+          <button class="period-btn" data-period="3mo">3M</button>
+          <button class="period-btn" data-period="6mo">6M</button>
+          <button class="period-btn" data-period="1y">1Y</button>
+          <button class="period-btn" data-period="5y">5Y</button>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="priceChart"></canvas>
+        <div class="chart-tooltip" id="chart-tooltip"></div>
+      </div>
+
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card"><span class="stat-label">52W HIGH</span><span class="stat-value" id="stat-high">—</span></div>
+        <div class="stat-card"><span class="stat-label">52W LOW</span><span class="stat-value" id="stat-low">—</span></div>
+        <div class="stat-card"><span class="stat-label">VOLUME</span><span class="stat-value" id="stat-vol">—</span></div>
+        <div class="stat-card"><span class="stat-label">AVG VOL</span><span class="stat-value" id="stat-avgvol">—</span></div>
+        <div class="stat-card"><span class="stat-label">MKT CAP</span><span class="stat-value" id="stat-cap">—</span></div>
+        <div class="stat-card"><span class="stat-label">P/E RATIO</span><span class="stat-value" id="stat-pe">—</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
